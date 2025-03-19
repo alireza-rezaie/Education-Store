@@ -4,11 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Domain.Entities
+namespace Application.Contracts
 {
-    public class product
+    public interface ICacheQuery
     {
-        public int ID { get; set; }
-        public string Name { get; set; }
+        public int HoursSaveData { get;}
     }
 }

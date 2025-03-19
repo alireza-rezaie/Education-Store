@@ -7,13 +7,15 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{94710D2D-250
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Test", "Test", "{6F76F153-DCFC-443D-B404-62F2086AD6EF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Web", "src\Web\Web.csproj", "{AEB7F51F-679C-41F1-BCCC-3F9310E99247}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Web", "src\Web\Web.csproj", "{AEB7F51F-679C-41F1-BCCC-3F9310E99247}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "src\Application\Application.csproj", "{398894E5-0517-418E-96D1-43FAB17EA37A}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Application", "src\Application\Application.csproj", "{398894E5-0517-418E-96D1-43FAB17EA37A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "src\Domain\Domain.csproj", "{DF1929EE-4857-4830-87B0-AD7638FA37F2}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Domain", "src\Domain\Domain.csproj", "{DF1929EE-4857-4830-87B0-AD7638FA37F2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "src\Infrastructure\Infrastructure.csproj", "{715E18AF-EC82-4EB2-B171-880883BFD721}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Infrastructure", "src\Infrastructure\Infrastructure.csproj", "{715E18AF-EC82-4EB2-B171-880883BFD721}"
+EndProject
+Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{2BC84995-E1AF-49E1-AF04-D1FA4A2391C2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -37,6 +39,10 @@ Global
 		{715E18AF-EC82-4EB2-B171-880883BFD721}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{715E18AF-EC82-4EB2-B171-880883BFD721}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{715E18AF-EC82-4EB2-B171-880883BFD721}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2BC84995-E1AF-49E1-AF04-D1FA4A2391C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2BC84995-E1AF-49E1-AF04-D1FA4A2391C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2BC84995-E1AF-49E1-AF04-D1FA4A2391C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2BC84995-E1AF-49E1-AF04-D1FA4A2391C2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
