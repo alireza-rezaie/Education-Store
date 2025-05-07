@@ -33,7 +33,6 @@ namespace Infrastructure.Services
             var newValue = await _redis.StringSetAsync(basket.Id, JsonSerializer.Serialize(basket), TimeSpan.FromDays(1)); //Update Old Data
             if (!newValue) return null;
             return await GetBasketAsync(basket.Id);  //return Value
-            
 
         }
     }

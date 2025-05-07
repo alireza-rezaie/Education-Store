@@ -1,4 +1,6 @@
 ﻿using Application.Common.BahavioursPipes;
+using Application.Common.BehavioursPipes;
+using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -15,11 +17,14 @@ namespace Application
         public static void AddApllicationServices(this IServiceCollection services)
         {
             services.AddAutoMapper(Assembly.GetExecutingAssembly());
+            //validator
+            services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
             services.AddMediatR(Assembly.GetExecutingAssembly());
 
             //Pipline IPipelineBehavior
             services.AddTransient(typeof(IPipelineBehavior<,>),typeof(PerformanceBehaviour<,>));
             services.AddTransient(typeof(IPipelineBehavior<,>), typeof(CachedQueryBehaviours<,>));
+            services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehaviour<,>));
 
         }
     }

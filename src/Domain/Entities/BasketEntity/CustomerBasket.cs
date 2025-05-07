@@ -14,5 +14,9 @@ namespace Domain.Entities.BasketEntity
         }
         public string Id { get; set; }
         public List<CustomerBasketItem> Items { get; set; } = new();
+        public decimal CalculateOriginalPrice()
+        {
+            return Items.Sum(x => x.Price * x.Quantity);
+        }
     }
 }

@@ -17,12 +17,15 @@ namespace Application.Contracts
         Task<T> AddAsync(T entity, CancellationToken cancellationToken);
         Task<T> UpdateAsync(T entity);
         void Delete(T entity, CancellationToken cancellationToken);
+        IQueryable<T> Where(Expression<Func<T, bool>> expression);
+
         Task<bool> AnyAsync(Expression<Func<T,bool>> expression,CancellationToken cancellationToken);
         Task<bool> AnyAsync(CancellationToken cancellationToken);
         //Specification
         Task<T> GetEntityWithSpec(ISpecification<T> Spec, CancellationToken cancellationToken);
         Task<IReadOnlyList<T>> ListAsyncSpec(ISpecification<T> Spec, CancellationToken cancellationToken);
         Task<int> CountAsyncSpec(ISpecification<T> Spec, CancellationToken cancellationToken);
+        Task<List<T>> ToListAsync(CancellationToken cancellationToken);
 
     }
 }

@@ -1,4 +1,5 @@
-﻿using Domain.Exceptions;
+﻿using Application.Contracts;
+using Domain.Exceptions;
 using Infrastructure.Persistence.Context;
 using Infrastructure.Persistence.SeedData;
 using Microsoft.AspNetCore.Mvc;
@@ -6,7 +7,9 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System.Runtime.CompilerServices;
+using Web.Extensions;
 using Web.Middleware;
+using Web.Services;
 
 namespace Web;
 
@@ -21,7 +24,7 @@ static class ConfigureService
         //ApiBehaviorOptions(builder);
         // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
         builder.Services.AddEndpointsApiExplorer();
-        builder.Services.AddSwaggerGen();
+        builder.Services.AddSwaggerDocumentation();
         //Corss Policy
         builder.Services.AddCors(opt =>
         {
@@ -31,6 +34,7 @@ static class ConfigureService
             });
         });
         //I Http Contex IAccessor
+        builder.Services.AddSingleton<ICurrentUserService, CurrentUserService>();
         builder.Services.AddHttpContextAccessor();
         //Cache Memory
         builder.Services.AddDistributedMemoryCache();
@@ -84,15 +88,19 @@ static class ConfigureService
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
         {
-            app.UseSwagger();
-            app.UseSwaggerUI();
+            //app.UseSwagger();
+            //app.UseSwaggerUI();
+            app.UseSwaggerDocumentation();
+
         }
         //access to wwwroot
         app.UseStaticFiles();
         app.UseRouting();
         //Cors
         app.UseCors("CorsPolicy");
+        app.UseAuthentication();
         app.UseAuthorization();
+
 
         app.MapControllers();
 

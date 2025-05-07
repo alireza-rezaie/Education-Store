@@ -9,8 +9,8 @@ namespace Domain.Entities.Base
     public class BaseAudiTableEntity : BaseEntity
     {
         public DateTime Created { get; set; } = DateTime.Now;
-        public int? CreatedBy { get; set; }
+        public string CreatedBy { get; set; }
         public DateTime? lastModified { get; set; }
-        public int? lastModifiedBy { get; set; }
+        public string lastModifiedBy { get; set; }
     }
 }

@@ -17,6 +17,8 @@ namespace Infrastructure.Persistence.Configuration
             builder.Property(x => x.Description).HasMaxLength(200);
             builder.Property(x => x.Summary).HasMaxLength(100);
             builder.HasKey(x => x.Id);
+            builder.HasOne(x => x.user).WithMany().HasForeignKey(x => x.CreatedBy);
+            builder.HasOne(x => x.user).WithMany().HasForeignKey(x => x.lastModifiedBy);
 
         }
     }

@@ -2,6 +2,7 @@
 using Application.Interfaces;
 using Infrastructure.Persistence;
 using Infrastructure.Persistence.Context;
+using Infrastructure.Security;
 using Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -31,9 +32,14 @@ public static class CofigureService
             var Option = ConfigurationOptions.Parse(configuration.GetConnectionString("Redis"), true);
             return ConnectionMultiplexer.Connect(Option);
         });
+        //DI
         services.AddScoped<IBasketRepository, BasketRepository>();
         //services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<ITokenService, TokenService>();
+
+        //Identity
+        services.AddIdentityService(configuration);
         return services;
         }
 

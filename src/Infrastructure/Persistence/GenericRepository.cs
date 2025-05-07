@@ -90,5 +90,14 @@ namespace Infrastructure.Persistence
         {
             return SpecificationEvaluator<T>.GetQuery(_dbSet.AsQueryable(), Spec);
         }
+
+        public IQueryable<T> Where(Expression<Func<T, bool>> expression)
+        {
+            return _dbSet.Where(expression);
+        }
+        public async Task<List<T>> ToListAsync(CancellationToken cancellationToken)
+        {
+            return await _dbSet.ToListAsync(cancellationToken);
+        }
     }
 }

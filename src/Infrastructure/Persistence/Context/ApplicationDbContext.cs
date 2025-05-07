@@ -1,36 +1,56 @@
-﻿using Domain.Entities.ProductEntity;
+﻿using Domain.Entities.Identity;
+using Domain.Entities.Order;
+using Domain.Entities.Parcels;
+using Domain.Entities.ProductEntity;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace Infrastructure.Persistence.Context
+namespace Infrastructure.Persistence.Context;
+
+public class ApplicationDbContext : IdentityDbContext<User, Role, string, IdentityUserClaim<string>,
+    UserRole, IdentityUserLogin<string>, IdentityRoleClaim<string>, IdentityUserToken<string>>
 {
-    public class ApplicationDbContext : DbContext
+    public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
     {
-        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
-        {
+    }
 
-        }
-        public DbSet<Product> Products => Set<Product>();
-        public DbSet<ProductType> ProductType => Set<ProductType>();
-        public DbSet<ProductBrand> ProductBrand => Set<ProductBrand>();
+    //for product
+    public DbSet<Product> Products => Set<Product>();
+    public DbSet<ProductType> ProductType => Set<ProductType>();
+    public DbSet<ProductBrand> ProductBrand => Set<ProductBrand>();
+
+    //for identity
+    public DbSet<User> User => Set<User>();
+    public DbSet<Role> Role => Set<Role>();
+    public DbSet<UserRole> UserRole => Set<UserRole>();
+    public DbSet<Address> Address => Set<Address>();
+
+    //order
+    public DbSet<Order> Order => Set<Order>();
+    public DbSet<OrderItem> OrderItem => Set<OrderItem>();
+    public DbSet<DeliveryMethod> DeliveryMethod => Set<DeliveryMethod>();
+
+    //parcel
+    public DbSet<Parcel> Parcel => Set<Parcel>();
+    //public DbSet<Sender> Sender => Set<Sender>();
+    //public DbSet<Receiver> Receiver => Set<Receiver>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+        modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+        //if is deleted equal true continue
+        modelBuilder.Entity<Product>().HasQueryFilter(x => x.IsDelete == false);
+        modelBuilder.Entity<ProductBrand>().HasQueryFilter(x => x.IsDelete == false);
+        modelBuilder.Entity<ProductType>().HasQueryFilter(x => x.IsDelete == false);
+        modelBuilder.Entity<Address>().HasQueryFilter(x => x.IsDelete == false);
+        modelBuilder.Entity<Order>().HasQueryFilter(x => x.IsDelete == false);
+        modelBuilder.Entity<DeliveryMethod>().HasQueryFilter(x => x.IsDelete == false);
+        modelBuilder.Entity<Parcel>().HasQueryFilter(x => x.IsDelete == false);
 
 
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            base.OnModelCreating(modelBuilder);
-            modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
-            //if isdeleted equal true Continue
-            modelBuilder.Entity<Product>().HasQueryFilter(x=> x.IsDelete == false);
-            modelBuilder.Entity<ProductType>().HasQueryFilter(x => x.IsDelete == false);
-            modelBuilder.Entity<ProductBrand>().HasQueryFilter(x => x.IsDelete == false);
-
-
-        }
     }
 }

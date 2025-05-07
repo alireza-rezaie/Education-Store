@@ -1,4 +1,5 @@
 ﻿using Domain.Entities.Base;
+using Domain.Entities.Identity;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -23,6 +24,8 @@ namespace Domain.Entities.ProductEntity
 
         public ProductType productType { get; set; }
         public ProductBrand productBrand { get; set; }
+        public User user { get; set; }
+
 
     }
 }

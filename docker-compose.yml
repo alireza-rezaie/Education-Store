@@ -1,6 +1,10 @@
 services:
-  web:
-    image: ${DOCKER_REGISTRY-}web
-    build:
-      context: .
-      dockerfile: src/Web/Dockerfile
+
+  basketdb:
+    image: redis:latest
+
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+
+volumes:
+  redis-data:
